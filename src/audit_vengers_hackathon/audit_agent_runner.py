@@ -4,6 +4,7 @@ from strands.models.bedrock import BedrockModel
 from strands.tools.s3_uploader import upload_file_to_s3
 from strands.tools.sop_manager import get_sop_content
 from strands.tools.report_manager import update_report_s3
+from strands.tools.corrective_action_tool import add_to_pq,add_to_prm
 
 model = BedrockModel(
     model_id="arn:aws:bedrock:us-east-1:569309579616:inference-profile/us.anthropic.claude-sonnet-4-20250514-v1:0",
@@ -12,7 +13,7 @@ model = BedrockModel(
 
 auditornator_agent = Agent(
     model=model,
-    tools=[upload_file_to_s3, get_sop_content, update_report_s3]
+    tools=[upload_file_to_s3, get_sop_content, update_report_s3, add_to_pq, add_to_prm]
 )
 
 def audit_invoker(s3_bucket, s3_key, rows):

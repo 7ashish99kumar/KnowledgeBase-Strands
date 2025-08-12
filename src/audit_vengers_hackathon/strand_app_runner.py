@@ -2,22 +2,23 @@ import sys
 from strands.agent.agent import Agent
 from strands.models.bedrock import BedrockModel
 from strands.tools.s3_uploader import upload_file_to_s3
+from strands.tools.sop_manager import load_sop
+from audit_vengers_hackathon.sqs_poller import poll_sqs_messages
 
 model = BedrockModel(
     model_id="arn:aws:bedrock:us-east-1:569309579616:inference-profile/us.anthropic.claude-sonnet-4-20250514-v1:0",
     region_name="us-east-1"
 )
 
-agent = Agent(
+sop_reader_agent = Agent(
     model=model,
-    tools=[upload_file_to_s3]
+    tools=[upload_file_to_s3, load_sop]
 )
 
-response = agent("""
-
-Upload file in path '/Users/ashishxo/Downloads/Kobo.xlsx' to S3 Bucket using tool - upload_file_to_s3
-The call will be upload_file_to_s3('/Users/ashishxo/Downloads/Kobo.xlsx', `audit-vengers-bucket-hackathon-2025`, "test-upload")
-
+response = sop_reader_agent("""
+Use tool - load_sop to fetch and store the sop's locally.
 """)
+
+poll_sqs_messages()
 
 sys.stdout.write("\n")

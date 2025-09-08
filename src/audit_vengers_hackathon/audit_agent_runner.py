@@ -7,7 +7,7 @@ from strands.tools.report_manager import update_report_s3
 from strands.tools.corrective_action_tool import add_to_pq,add_to_prm
 
 model = BedrockModel(
-    model_id="arn:aws:bedrock:us-east-1:569309579616:inference-profile/us.anthropic.claude-sonnet-4-20250514-v1:0",
+    model_id="arn:aws:bedrock:us-east-1:<aws-account-id>:inference-profile/us.anthropic.claude-sonnet-<version>:0",
     region_name="us-east-1"
 )
 

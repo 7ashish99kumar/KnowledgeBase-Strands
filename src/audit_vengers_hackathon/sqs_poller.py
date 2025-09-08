@@ -7,7 +7,7 @@ from audit_vengers_hackathon.audit_agent_runner import audit_invoker
 
 def poll_sqs_messages():
     sqs = boto3.client('sqs', region_name='us-east-1')
-    queue_url = 'https://sqs.us-east-1.amazonaws.com/569309579616/audit-vengers-bucket-hackathon-2025'
+    queue_url = 'https://sqs.us-east-1.amazonaws.com/sqs-url'
 
     print("Starting SQS polling...")
 

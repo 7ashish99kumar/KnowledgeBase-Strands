@@ -6,7 +6,7 @@ from strands.tools.sop_manager import load_sop
 from audit_vengers_hackathon.sqs_poller import poll_sqs_messages
 
 model = BedrockModel(
-    model_id="arn:aws:bedrock:us-east-1:569309579616:inference-profile/us.anthropic.claude-sonnet-4-20250514-v1:0",
+    model_id="arn:aws:bedrock:us-east-1:<aws-account-id>:inference-profile/us.anthropic.claude-sonnet-<version>:0",
     region_name="us-east-1"
 )
 

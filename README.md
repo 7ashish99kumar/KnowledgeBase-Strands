@@ -187,12 +187,6 @@ model = OpenAIModel(
 )
 ```
 
-## Security Considerations
-
-- All AWS credentials should be managed through IAM roles or environment variables
-- Never commit sensitive information like API keys or account IDs to version control
-- Use AWS Secrets Manager for sensitive configuration data
-- Implement proper access controls for S3 buckets and SQS queues
 
 ## Contributing
 
@@ -203,15 +197,9 @@ model = OpenAIModel(
 5. Ensure all tests pass
 6. Submit a pull request
 
-## License
-
-This project is licensed under the Amazon Internal License. See the LICENSE file for details.
-
 ## Support
 
 For questions or issues:
-- Check the documentation in the `doc/` directory
-- Review the development guide in `DEVELOPMENT.md`
 - Contact the AuditVengers team
 
 ## Acknowledgments
